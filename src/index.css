@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --color-luxury-gold: #D4AF37;
+  --color-luxury-gold-dark: #B89020;
+  --color-luxury-gold-light: #F3E5AB;
+  
+  --color-luxury-bronze: #C5A880;
+  --color-luxury-cream: #FDFBF7;
+  --color-luxury-charcoal: #0C0C0C;
+  --color-luxury-black: #050505;
+  --color-luxury-gray-dark: #121212;
+  --color-luxury-gray-light: #1E1E1E;
+}
+
+/* Custom CSS Base Layers & Utilities */
+@layer base {
+  body {
+    background-color: var(--color-luxury-black);
+    color: var(--color-luxury-cream);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    letter-spacing: 0.05em;
+  }
+}
+
+/* Glassmorphism Styles */
+.glass-nav {
+  background: rgba(12, 12, 12, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+}
+
+.glass-card {
+  background: rgba(18, 18, 18, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.08);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.05);
+}
+
+.glass-input {
+  background: rgba(8, 8, 8, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  color: var(--color-luxury-cream);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-input:focus {
+  border-color: var(--color-luxury-gold);
+  outline: none;
+  background: rgba(5, 5, 5, 0.85);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+}
+
+.glass-modal {
+  background: rgba(10, 10, 10, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-luxury-black);
+}
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 3px;
+  transition: background 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-luxury-gold);
+}
+
+/* Lenis smooth scrolling defaults */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis-stopped {
+  overflow: hidden;
+}
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Cinematic lighting animations */
+@keyframes goldGlow {
+  0%, 100% {
+    text-shadow: 0 0 4px rgba(212, 175, 55, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.45);
+  }
+}
+
+.gold-glow-text {
+  animation: goldGlow 6s infinite ease-in-out;
+}
+
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 30%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(25deg);
+  transition: all 0.75s ease;
+}
+
+.shimmer-btn:hover::after {
+  left: 120%;
+}
